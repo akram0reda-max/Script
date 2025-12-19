@@ -1,0 +1,2834 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PSH MODS - Advanced Script Builder</title>
+    <style>
+        :root {
+            --primary: #4361ee;
+            --primary-dark: #3a56d4;
+            --primary-light: #6282fa;
+            --secondary: #4cc9f0;
+            --accent: #f72585;
+            --success: #4ade80;
+            --danger: #f43f5e;
+            --warning: #fbbf24;
+            --dark: #1e293b;
+            --light: #f8fafc;
+            --gray: #64748b;
+            --card-bg: #ffffff;
+            --body-bg: #f1f5f9;
+            --text: #334155;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --transition: all 0.2s ease;
+            --glow: 0 0 15px rgba(76, 201, 240, 0.3);
+        }
+        
+        [data-theme="dark"] {
+            --primary: #4361ee;
+            --primary-dark: #3a56d4;
+            --primary-light: #5a71f0;
+            --secondary: #4cc9f0;
+            --accent: #f72585;
+            --success: #4ade80;
+            --danger: #f43f5e;
+            --warning: #fbbf24;
+            --dark: #1e293b;
+            --light: #0f172a;
+            --gray: #94a3b8;
+            --card-bg: #1e293b;
+            --body-bg: #0f172a;
+            --text: #e2e8f0;
+            --glow: 0 0 20px rgba(76, 201, 240, 0.4);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+        }
+        
+        body {
+            background-color: var(--body-bg);
+            color: var(--text);
+            line-height: 1.6;
+            transition: var(--transition);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem;
+        }
+        
+        header {
+    position: fixed;
+    width: 100%;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease, padding 0.3s ease;
+    background: linear-gradient(135deg, var(--primary) 0%, #3a0ca3 100%);
+    color: white;
+    padding: 1.5rem 0;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    height: auto;
+}
+
+header.floating {
+    padding: 0.75rem 0;
+    background: rgba(67, 97, 238, 0.95);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+}
+
+header.hidden {
+    transform: translateY(-100%);
+}
+
+[data-theme="dark"] header.floating {
+    background: rgba(30, 41, 59, 0.95);
+}
+
+header .container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+}
+
+.header-left {
+    display: flex;
+    align-items: center;
+}
+
+.header-title {
+    transition: all 0.3s ease;
+}
+
+header h1 {
+    font-size: 2.2rem;
+    font-weight: 800;
+    margin: 0;
+    transition: font-size 0.3s ease;
+    white-space: nowrap;
+    background: linear-gradient(to right, #ffffff, #e6e6e6);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+header.floating h1 {
+    font-size: 1.5rem;
+}
+
+.header-subtitle {
+    display: block;
+    font-size: 0.95rem;
+    opacity: 0.9;
+    margin-top: 0.25rem;
+    transition: all 0.3s ease;
+}
+
+header.floating .header-subtitle {
+    opacity: 0;
+    visibility: hidden;
+    height: 0;
+    margin: 0;
+}
+
+.header-info {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.header-date, .header-user {
+    font-size: 0.8rem;
+    background: rgba(255, 255, 255, 0.2);
+    padding: 0.35rem 0.75rem;
+    border-radius: 50px;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.header-date svg, .header-user svg {
+    width: 14px;
+    height: 14px;
+}
+
+/* Content wrapper to push content below header */
+.content-wrapper {
+    padding-top: 120px; /* Add extra padding to ensure content doesn't get hidden */
+}
+
+@media (max-width: 768px) {
+    .header-date, .header-user {
+        display: none;
+    }
+    
+    header h1 {
+        font-size: 1.8rem;
+    }
+    
+    header.floating h1 {
+        font-size: 1.3rem;
+    }
+    
+    .content-wrapper {
+        padding-top: 100px; /* Slightly less padding needed for mobile */
+    }
+}
+        
+        .card {
+            background: var(--card-bg);
+            border-radius: 1rem;
+            box-shadow: var(--shadow);
+            margin-bottom: 1.5rem;
+            overflow: hidden;
+            transition: var(--transition);
+            border: 1px solid rgba(0,0,0,0.05);
+            position: relative;
+        }
+        
+        .card:hover {
+            box-shadow: var(--shadow-lg);
+            transform: translateY(-2px);
+        }
+        
+        .card-header {
+            background-color: rgba(0,0,0,0.03);
+            padding: 1.25rem 1.5rem;
+            border-bottom: 1px solid rgba(0,0,0,0.08);
+            font-weight: 600;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 1.1rem;
+        }
+        
+        .card-body {
+            padding: 1.5rem;
+        }
+        
+        .functions-list {
+            list-style: none;
+            margin-bottom: 1rem;
+        }
+        
+        .function-item {
+            background: var(--card-bg);
+            border: 1px solid rgba(0,0,0,0.08);
+            border-radius: 0.75rem;
+            margin-bottom: 0.75rem;
+            padding: 1.25rem;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .function-item:hover {
+            box-shadow: var(--shadow);
+            border-color: var(--primary-light);
+        }
+        
+        .function-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.75rem;
+            align-items: center;
+        }
+        
+        .function-title {
+            font-weight: 600;
+            font-size: 1.15rem;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .function-details {
+            font-size: 0.9rem;
+            color: var(--gray);
+            background: rgba(0,0,0,0.02);
+            padding: 0.75rem;
+            border-radius: 0.5rem;
+            border-left: 3px solid var(--primary-light);
+        }
+        
+        .function-details strong {
+            color: var(--text);
+        }
+        
+        .function-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+        
+        .form-group {
+            margin-bottom: 1.25rem;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+        
+        input, select, textarea {
+            width: 100%;
+            padding: 0.85rem 1rem;
+            border: 1px solid rgba(0,0,0,0.15);
+            border-radius: 0.75rem;
+            font-size: 1rem;
+            background-color: var(--light);
+            color: var(--text);
+            transition: var(--transition);
+        }
+        
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.2);
+        }
+        
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 500;
+            text-align: center;
+            vertical-align: middle;
+            user-select: none;
+            border: 1px solid transparent;
+            padding: 0.75rem 1.5rem;
+            font-size: 1rem;
+            line-height: 1.5;
+            border-radius: 0.75rem;
+            transition: var(--transition);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 5px;
+            height: 5px;
+            background: rgba(255, 255, 255, 0.5);
+            opacity: 0;
+            border-radius: 100%;
+            transform: scale(1) translate(-50%, -50%);
+            transform-origin: 0 0;
+        }
+        
+        .btn:active::after {
+            opacity: 1;
+            transform: scale(30) translate(-50%, -50%);
+            transition: transform 0.6s, opacity 0.6s;
+        }
+        
+        .btn:disabled {
+            opacity: 0.65;
+            cursor: not-allowed;
+        }
+        
+        .btn-primary {
+            color: #fff;
+            background-color: var(--primary);
+            border-color: var(--primary);
+        }
+        
+        .btn-primary:hover, .btn-primary:focus {
+            background-color: var(--primary-dark);
+            border-color: var(--primary-dark);
+            box-shadow: var(--glow);
+        }
+        
+        .btn-secondary {
+            color: #fff;
+            background-color: var(--secondary);
+            border-color: var(--secondary);
+        }
+        
+        .btn-secondary:hover, .btn-secondary:focus {
+            background-color: #3aadcf;
+            border-color: #3aadcf;
+            box-shadow: var(--glow);
+        }
+        
+        .btn-success {
+            color: #fff;
+            background-color: var(--success);
+            border-color: var(--success);
+        }
+        
+        .btn-success:hover, .btn-success:focus {
+            background-color: #34b864;
+            border-color: #34b864;
+            box-shadow: 0 0 15px rgba(74, 222, 128, 0.4);
+        }
+        
+        .btn-danger {
+            color: #fff;
+            background-color: var(--danger);
+            border-color: var(--danger);
+        }
+        
+        .btn-danger:hover, .btn-danger:focus {
+            background-color: #cf304c;
+            border-color: #cf304c;
+            box-shadow: 0 0 15px rgba(244, 63, 94, 0.4);
+        }
+        
+        .btn-accent {
+            color: #fff;
+            background-color: var(--accent);
+            border-color: var(--accent);
+        }
+        
+        .btn-accent:hover, .btn-accent:focus {
+            background-color: #d61a6f;
+            border-color: #d61a6f;
+            box-shadow: 0 0 15px rgba(247, 37, 133, 0.4);
+        }
+        
+        .btn-sm {
+            padding: 0.5rem 1rem;
+            font-size: 0.875rem;
+            border-radius: 0.5rem;
+        }
+        
+        .btn-icon {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .theme-toggle {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background-color: var(--primary);
+            color: white;
+            width: 3.5rem;
+            height: 3.5rem;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: var(--shadow-lg);
+            z-index: 100;
+            transition: var(--transition);
+            border: none;
+        }
+        
+        .theme-toggle:hover {
+            transform: scale(1.1);
+            box-shadow: var(--glow);
+        }
+        
+        .row {
+            display: flex;
+            flex-wrap: wrap;
+            margin-right: -0.75rem;
+            margin-left: -0.75rem;
+        }
+        
+        .col {
+            flex: 1 0 0%;
+            padding-right: 0.75rem;
+            padding-left: 0.75rem;
+        }
+        
+        .col-12 {
+            flex: 0 0 100%;
+            max-width: 100%;
+            padding-right: 0.75rem;
+            padding-left: 0.75rem;
+        }
+        
+        .col-md-6 {
+            flex: 0 0 100%;
+            max-width: 100%;
+            padding-right: 0.75rem;
+            padding-left: 0.75rem;
+        }
+        
+        @media (min-width: 768px) {
+            .col-md-6 {
+                flex: 0 0 50%;
+                max-width: 50%;
+            }
+        }
+        
+        .col-md-4 {
+            flex: 0 0 100%;
+            max-width: 100%;
+            padding-right: 0.75rem;
+            padding-left: 0.75rem;
+        }
+        
+        @media (min-width: 768px) {
+            .col-md-4 {
+                flex: 0 0 33.333333%;
+                max-width: 33.333333%;
+            }
+        }
+        
+        .text-center {
+            text-align: center;
+        }
+        
+        .mt-3 {
+            margin-top: 1.5rem;
+        }
+        
+        .mb-3 {
+            margin-bottom: 1.5rem;
+        }
+        
+        .refine-options, .edit-options, .freeze-options, .security-options {
+            border: 1px solid rgba(0,0,0,0.08);
+            border-radius: 0.75rem;
+            padding: 1.25rem;
+            margin-top: 1rem;
+            background: var(--light);
+            transition: var(--transition);
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 3rem 0;
+            margin-top: 3rem;
+            background-color: var(--card-bg);
+            color: var(--text);
+            box-shadow: 0 -2px 10px rgba(0,0,0,0.05);
+            position: relative;
+        }
+        
+        footer a {
+            color: var(--primary);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        
+        footer a:hover {
+            color: var(--primary-dark);
+            text-decoration: underline;
+        }
+        
+        #code-output {
+            width: 100%;
+            min-height: 300px;
+            font-family: 'Cascadia Code', 'Fira Code', Menlo, Monaco, Consolas, monospace;
+            font-size: 0.9rem;
+            line-height: 1.5;
+            white-space: pre;
+            background: #1e1e1e;
+            color: #d4d4d4;
+            border: 1px solid rgba(0,0,0,0.2);
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            overflow: auto;
+            tab-size: 4;
+            transition: var(--transition);
+        }
+        
+        .notification {
+            position: fixed;
+            top: 2rem;
+            right: 2rem;
+            padding: 1rem 1.5rem;
+            border-radius: 0.75rem;
+            box-shadow: var(--shadow-lg);
+            z-index: 1000;
+            opacity: 0;
+            transform: translateY(-1rem);
+            transition: opacity 0.3s, transform 0.3s;
+            color: white;
+            max-width: 24rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        
+        .notification.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .notification.success {
+            background: var(--success);
+        }
+        
+        .notification.error {
+            background: var(--danger);
+        }
+        
+        .notification.info {
+            background: var(--primary);
+        }
+        
+        .notification-icon {
+            font-size: 1.5rem;
+        }
+        
+        .notification-content {
+            flex: 1;
+        }
+        
+        .badge {
+            display: inline-block;
+            padding: 0.25em 0.6em;
+            font-size: 75%;
+            font-weight: 600;
+            line-height: 1;
+            text-align: center;
+            white-space: nowrap;
+            vertical-align: baseline;
+            border-radius: 0.375rem;
+            margin-left: 0.5rem;
+        }
+        
+        .badge-primary {
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        .badge-success {
+            background-color: var(--success);
+            color: white;
+        }
+        
+        .badge-info {
+            background-color: var(--secondary);
+            color: white;
+        }
+        
+        .badge-warning {
+            background-color: var(--warning);
+            color: black;
+        }
+        
+        .badge-danger {
+            background-color: var(--danger);
+            color: white;
+        }
+        
+        .badge-security {
+            background-color: #8b5cf6;
+            color: white;
+        }
+        
+        /* Tooltip styles */
+        .tooltip {
+            position: relative;
+            display: inline-block;
+        }
+        
+        .tooltip .tooltip-text {
+            visibility: hidden;
+            background-color: rgba(0,0,0,0.8);
+            color: #fff;
+            text-align: center;
+            border-radius: 6px;
+            padding: 8px 12px;
+            position: absolute;
+            z-index: 1;
+            bottom: 125%;
+            left: 50%;
+            transform: translateX(-50%);
+            white-space: nowrap;
+            opacity: 0;
+            transition: opacity 0.3s;
+            font-size: 0.85rem;
+            line-height: 1.4;
+        }
+        
+        .tooltip:hover .tooltip-text {
+            visibility: visible;
+            opacity: 1;
+        }
+        
+        /* Loading spinner */
+        .spinner {
+            border: 3px solid rgba(0,0,0,0.1);
+            border-radius: 50%;
+            border-top: 3px solid var(--primary);
+            width: 2.5rem;
+            height: 2.5rem;
+            animation: spin 1s linear infinite;
+            margin: 0 auto;
+            display: none;
+        }
+        
+        .spinner.show {
+            display: block;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        /* Switch Toggle */
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 52px;
+            height: 26px;
+        }
+
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ccc;
+            transition: .4s;
+            border-radius: 26px;
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 18px;
+            width: 18px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+
+        input:checked + .slider {
+            background-color: var(--success);
+        }
+
+        input:focus + .slider {
+            box-shadow: 0 0 1px var(--success);
+        }
+
+        input:checked + .slider:before {
+            transform: translateX(26px);
+        }
+        
+        /* Toggle Group */
+        .toggle-group {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        
+        .toggle-label {
+            font-weight: 500;
+            margin-bottom: 0;
+        }
+        
+        /* Custom radio buttons */
+        .radio-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-top: 0.5rem;
+        }
+        
+        .radio-button {
+            flex: 1 0 auto;
+            min-width: 120px;
+        }
+        
+        .radio-button input[type="radio"] {
+            display: none;
+        }
+        
+        .radio-button label {
+            display: block;
+            text-align: center;
+            padding: 0.75rem 1rem;
+            border: 1px solid rgba(0,0,0,0.15);
+            border-radius: 0.75rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            background-color: var(--light);
+            font-weight: 500;
+        }
+        
+        .radio-button input[type="radio"]:checked + label {
+            background-color: var(--primary);
+            color: white;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.2);
+        }
+        
+        /* Features section */
+        .features-section {
+            padding: 1rem 0 2rem;
+        }
+        
+        .feature-item {
+            background: var(--card-bg);
+            border-radius: 0.75rem;
+            box-shadow: var(--shadow);
+            padding: 1.5rem;
+            transition: var(--transition);
+            height: 100%;
+            border: 1px solid rgba(0,0,0,0.05);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .feature-item:hover {
+            box-shadow: var(--shadow-lg);
+            transform: translateY(-5px);
+        }
+        
+        .feature-item::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(to right, var(--primary), var(--accent));
+            transform: scaleX(0);
+            transform-origin: bottom right;
+            transition: transform 0.5s;
+        }
+        
+        .feature-item:hover::after {
+            transform: scaleX(1);
+            transform-origin: bottom left;
+        }
+        
+        .feature-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 3.5rem;
+            height: 3.5rem;
+            border-radius: 0.75rem;
+            margin-bottom: 1.2rem;
+            background-color: var(--primary-light);
+            color: white;
+            box-shadow: 0 5px 15px rgba(67, 97, 238, 0.3);
+        }
+        
+        .feature-title {
+            font-weight: 700;
+            font-size: 1.25rem;
+            margin-bottom: 0.75rem;
+            color: var(--primary);
+        }
+        
+        /* Function Type filters */
+        .function-filters {
+            display: flex;
+            gap: 0.75rem;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+        
+        .function-filter {
+            background-color: var(--light);
+            color: var(--text);
+            border: 1px solid rgba(0,0,0,0.1);
+            border-radius: 0.5rem;
+            padding: 0.6rem 1.2rem;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .function-filter:hover {
+            background-color: var(--primary-light);
+            color: white;
+        }
+        
+        .function-filter.active {
+            background-color: var(--primary);
+            color: white;
+            box-shadow: var(--glow);
+        }
+        
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.5s ease-out;
+        }
+        
+        @keyframes slideUp {
+            from { transform: translateY(20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        
+        .slide-up {
+            animation: slideUp 0.5s ease-out;
+        }
+        
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(67, 97, 238, 0.4); }
+            70% { box-shadow: 0 0 0 10px rgba(67, 97, 238, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(67, 97, 238, 0); }
+        }
+        
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+        
+        
+        /* Code snippet styling */
+        .code-snippet {
+            background: #282c34;
+            border-radius: 0.5rem;
+            padding: 1rem;
+            margin: 1rem 0;
+            font-family: 'Cascadia Code', 'Fira Code', 'Consolas', monospace;
+            font-size: 0.9rem;
+            color: #abb2bf;
+            overflow-x: auto;
+            position: relative;
+        }
+        
+        .code-snippet pre {
+            margin: 0;
+        }
+        
+        .code-snippet .comment {
+            color: #5c6370;
+            font-style: italic;
+        }
+        
+        .code-snippet .keyword {
+            color: #c678dd;
+        }
+        
+        .code-snippet .string {
+            color: #98c379;
+        }
+        
+        .code-snippet .function {
+            color: #61afef;
+        }
+        
+        .code-snippet .number {
+            color: #d19a66;
+        }
+        
+        /* Responsive adjustments */
+        @media (max-width: 576px) {
+            header h1 {
+                font-size: 2rem;
+            }
+            
+            header p {
+                font-size: 1rem;
+            }
+            
+            .card-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0.75rem;
+            }
+            
+            .function-header {
+                flex-direction: column;
+                gap: 0.75rem;
+            }
+            
+            .function-actions {
+                width: 100%;
+                justify-content: flex-end;
+            }
+            
+            .theme-toggle {
+                bottom: 1rem;
+                right: 1rem;
+                width: 3rem;
+                height: 3rem;
+            }
+            
+            .radio-button {
+                min-width: 100px;
+            }
+        }
+        
+        /* The new tabbed section */
+        .tabs {
+            display: flex;
+            border-bottom: 1px solid rgba(0,0,0,0.1);
+            margin-bottom: 1.5rem;
+            overflow-x: auto;
+            scrollbar-width: none;
+        }
+        
+        .tabs::-webkit-scrollbar {
+            display: none;
+        }
+        
+        .tab {
+            padding: 0.75rem 1.5rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            border-bottom: 2px solid transparent;
+            white-space: nowrap;
+        }
+        
+        .tab:hover {
+            color: var(--primary);
+        }
+        
+        .tab.active {
+            color: var(--primary);
+            border-bottom-color: var(--primary);
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.5s ease-out;
+        }
+        
+        /* Custom checkbox */
+        .checkbox-container {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 0.75rem;
+            cursor: pointer;
+        }
+        
+        .custom-checkbox {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            background: var(--light);
+            border: 1px solid rgba(0,0,0,0.2);
+            border-radius: 4px;
+            position: relative;
+            transition: var(--transition);
+        }
+        
+        .custom-checkbox-input {
+            position: absolute;
+            opacity: 0;
+            height: 0;
+            width: 0;
+        }
+        
+        .custom-checkbox-input:checked + .custom-checkbox {
+            background-color: var(--primary);
+            border-color: var(--primary);
+        }
+        
+        .custom-checkbox-input:checked + .custom-checkbox::after {
+            content: '';
+            position: absolute;
+            left: 7px;
+            top: 3px;
+            width: 5px;
+            height: 10px;
+            border: solid white;
+            border-width: 0 2px 2px 0;
+            transform: rotate(45deg);
+        }
+        
+        .checkbox-label {
+            font-weight: 400;
+            margin-bottom: 0;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="container">
+        <div class="header-left">
+            <div class="header-title">
+                <h1>PSH MODS - Advanced Script Builder</h1>
+                <span class="header-subtitle">Create powerful GameGuardian scripts with enhanced security</span>
+            </div>
+        </div>
+            <div class="header-user">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="currentColor">
+                    <path d="M8 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm2-3a2 2 0 1 1-4 0 2 2 0 0 1 4 0zm4 8c0 1-1 1-1 1H3s-1 0-1-1 1-4 6-4 6 3 6 4zm-1-.004c0-.001-.001-.003-.001-.004H3.001c0 .002-.001.003-.001.004-.001.246.154.986.832 1.517C4.713 15.001 6.008 16 8 16s3.287-.99 4.168-1.487c.678-.532.833-1.271.832-1.517z"/>
+                </svg>
+                PSH MODS
+            </div>
+        </div>
+    </div>
+</header>
+
+<!-- No need to manually add content-wrapper - JS will handle it -->
+
+    
+    <div class="container">
+        <!-- Features section -->
+        <section class="features-section slide-up">
+            <div class="row">
+                <div class="col-md-4 mb-3">
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 16 16">
+                                <path d="M9.5 13a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0zm0-5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0zm0-5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0z"/>
+                            </svg>
+                        </div>
+                        <h3 class="feature-title">Custom Functions</h3>
+                        <p>Create unlimited functions with custom class names, offsets, and data types for precise memory editing.</p>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 16 16">
+                                <path d="M8 1a2 2 0 0 1 2 2v4H6V3a2 2 0 0 1 2-2zm3 6V3a3 3 0 0 0-6 0v4a2 2 0 0 0-2 2v5a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2z"/>
+                            </svg>
+                        </div>
+                        <h3 class="feature-title">Anti-Logging Protection</h3>
+                        <p>Advanced security with anti-debugging measures to prevent script analysis and make scripts run faster even with anti-logging.</p>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 16 16">
+                                <path d="M8 3.5a.5.5 0 0 0-1 0V9a.5.5 0 0 0 .252.434l3.5 2a.5.5 0 0 0 .496-.868L8 8.71V3.5z"/>
+                                <path d="M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16zm7-8A7 7 0 1 1 1 8a7 7 0 0 1 14 0z"/>
+                            </svg>
+                        </div>
+                        <h3 class="feature-title">Enhanced Freeze</h3>
+                        <p>Advanced memory freezing with custom settings, durations, and freeze types for stable modifications.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    
+        <div class="card slide-up">
+            <div class="card-header">
+                <span>Script Information</span>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label for="script-name">Script Name</label>
+                            <input type="text" id="script-name" placeholder="Enter script name" value="PSH MODS Custom Script">
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label for="script-author">Author</label>
+                            <input type="text" id="script-author" placeholder="Enter author name" value="PSH MODS">
+                        </div>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="script-desc">Description (optional)</label>
+                    <textarea id="script-desc" rows="2" placeholder="Enter script description"></textarea>
+                </div>
+                <div class="form-group">
+                    <div class="toggle-group">
+                        <label class="toggle-label">Enable Anti-Logging Protection:</label>
+                        <label class="switch">
+                            <input type="checkbox" id="anti-logging" checked>
+                            <span class="slider"></span>
+                        </label>
+                        <span class="badge badge-security">Enhanced Security</span>
+                    </div>
+                    <p class="mt-3" style="font-size: 0.9rem; color: var(--gray);">
+                        Anti-logging protection helps prevent script analysis and makes your script run faster. 
+                        Recommended for use in all scripts for maximum compatibility.
+                    </p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="card slide-up">
+            <div class="card-header">
+                <span>Custom Functions</span>
+                <button class="btn btn-primary btn-sm btn-icon" id="add-function-btn">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                        <path d="M8 4a.5.5 0 0 1 .5.5v3h3a.5.5 0 0 1 0 1h-3v3a.5.5 0 0 1-1 0v-3h-3a.5.5 0 0 1 0-1h3v-3A.5.5 0 0 1 8 4z"/>
+                    </svg>
+                    Add Function
+                </button>
+            </div>
+            <div class="card-body">
+                <div class="function-filters">
+                    <div class="function-filter active" data-filter="all">All Functions</div>
+                    <div class="function-filter" data-filter="edit">Edit</div>
+                    <div class="function-filter" data-filter="freeze">Freeze</div>
+                    <div class="function-filter" data-filter="search">Search</div>
+                    <div class="function-filter" data-filter="security">Security</div>
+                </div>
+                
+                <ul class="functions-list" id="functions-list">
+                    <!-- Functions will be listed here -->
+                    <li class="text-center" id="no-functions-msg">No functions added yet. Click "Add Function" to create one.</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="card hidden" id="function-form-card">
+            <div class="card-header">
+                <span id="form-title">Add New Function</span>
+            </div>
+            <div class="card-body">
+                <div class="tabs">
+                    <div class="tab active" data-tab="basic">Basic Settings</div>
+                    <div class="tab" data-tab="refine">Refinement</div>
+                    <div class="tab" data-tab="edit">Edit & Freeze</div>
+                    <div class="tab" data-tab="security">Security</div>
+                </div>
+                
+                <form id="function-form">
+                    <input type="hidden" id="function-index" value="-1">
+                    
+                    <div class="tab-content active" data-tab="basic">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="function-name">Function Name (shown in menu)</label>
+                                    <input type="text" id="function-name" required placeholder="e.g. Unlimited Health">
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="class-name">Class Name</label>
+                                    <input type="text" id="class-name" required placeholder="e.g. PlayerStats">
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="field-offset">Field Offset</label>
+                                    <input type="text" id="field-offset" required placeholder="e.g. 0x20 or 32">
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="data-type">Data Type</label>
+                                    <select id="data-type" required>
+                                        <option value="1">Byte/Boolean (1)</option>
+                                        <option value="2">Word (2)</option>
+                                        <option value="4" selected>Dword/Int (4)</option>
+                                        <option value="16">Float (16)</option>
+                                        <option value="32">Qword (32)</option>
+                                        <option value="64">Double (64)</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="tab-content" data-tab="refine">
+                        <div class="form-group">
+                            <label for="refine-type">Refinement Option</label>
+                            <select id="refine-type">
+                                <option value="1">No refinement</option>
+                                <option value="2">Refine by exact value</option>
+                                <option value="3">Refine by current value (ask at runtime)</option>
+                                <option value="4">Refine by adjusted value (subtract 1 from input)</option>
+                                <option value="5">Refine by adjusted value (add 1 to input)</option>
+                            </select>
+                            
+                            <div class="refine-options hidden" id="refine-options">
+                                <div class="form-group">
+                                    <label for="refine-value">Refine Value</label>
+                                    <input type="text" id="refine-value" placeholder="Enter value to refine by">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="tab-content" data-tab="edit">
+                        <div class="form-group">
+                            <label for="edit-type">Edit Option</label>
+                            <select id="edit-type">
+                                <option value="1">No editing (search only)</option>
+                                <option value="2">Edit to exact value</option>
+                                <option value="3">Edit to custom value (ask at runtime)</option>
+                                <option value="4">Edit and freeze value</option>
+                                <option value="5">Custom edit with auto-freeze toggle</option>
+                            </select>
+                            
+                            <div class="edit-options hidden" id="edit-options">
+                                <div class="form-group">
+                                    <label for="edit-value">Edit Value</label>
+                                    <input type="text" id="edit-value" placeholder="Enter value to set">
+                                </div>
+                            </div>
+                            
+                            <div class="freeze-options hidden" id="freeze-options">
+                                <div class="form-group">
+                                    <label>Freeze Type</label>
+                                    <div class="radio-buttons">
+                                        <div class="radio-button">
+                                            <input type="radio" id="freeze-normal" name="freeze-type" value="NORMAL" checked>
+                                            <label for="freeze-normal">Normal</label>
+                                        </div>
+                                        <div class="radio-button">
+                                            <input type="radio" id="freeze-accurate" name="freeze-type" value="ACCURATE">
+                                            <label for="freeze-accurate">Accurate</label>
+                                        </div>
+                                        <div class="radio-button">
+                                            <input type="radio" id="freeze-aggressive" name="freeze-type" value="AGGRESSIVE">
+                                            <label for="freeze-aggressive">Aggressive</label>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="form-group mt-3">
+                                    <div class="toggle-group">
+                                        <label class="toggle-label">Auto Unfreeze On Exit:</label>
+                                        <label class="switch">
+                                            <input type="checkbox" id="auto-unfreeze" checked>
+                                            <span class="slider"></span>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="tab-content" data-tab="security">
+                        <div class="form-group">
+                            <div class="checkbox-container">
+                                <input type="checkbox" id="func-security" class="custom-checkbox-input" checked>
+                                <span class="custom-checkbox"></span>
+                                <label for="func-security" class="checkbox-label">Enable Anti-Logging Protection for this Function</label>
+                            </div>
+                            <p style="font-size: 0.9rem; color: var(--gray); margin-top: 0.5rem; margin-left: 2.5rem;">
+                                This will add security measures to protect this function from analysis tools.
+                            </p>
+                        </div>
+                        
+                        <div class="form-group mt-3">
+                            <div class="checkbox-container">
+                                <input type="checkbox" id="obfuscate-values" class="custom-checkbox-input">
+                                <span class="custom-checkbox"></span>
+                                <label for="obfuscate-values" class="checkbox-label">Obfuscate Values</label>
+                            </div>
+                            <p style="font-size: 0.9rem; color: var(--gray); margin-top: 0.5rem; margin-left: 2.5rem;">
+                                This will make the function values harder to understand by security scanners.
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <div class="text-center mt-3">
+                        <button type="submit" class="btn btn-success btn-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                                <path d="M13.78 4.22a.75.75 0 010 1.06l-7.25 7.25a.75.75 0 01-1.06 0L2.22 9.28a.75.75 0 011.06-1.06L6 10.94l6.72-6.72a.75.75 0 011.06 0z"/>
+                            </svg>
+                            Save Function
+                        </button>
+                        <button type="button" class="btn btn-danger btn-icon" id="cancel-btn">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                                <path d="M4.646 4.646a.5.5 0 0 1 .708 0L8 7.293l2.646-2.647a.5.5 0 0 1 .708.708L8.707 8l2.647 2.646a.5.5 0 0 1-.708.708L8 8.707l-2.646 2.647a.5.5 0 0 1-.708-.708L7.293 8 4.646 5.354a.5.5 0 0 1 0-.708z"/>
+                            </svg>
+                            Cancel
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+        
+        <div class="card slide-up">
+            <div class="card-header">
+                <span>Generated Script</span>
+                <div>
+                    <button class="btn btn-accent btn-sm btn-icon" id="generate-script-btn">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                            <path d="M8 0c-.69 0-1.843.265-2.928.56-1.11.3-2.229.655-2.887.87a1.54 1.54 0 0 0-1.044 1.262c-.596 4.477.787 7.795 2.465 9.99a11.777 11.777 0 0 0 2.517 2.453c.386.273.744.482 1.048.625.28.132.581.24.829.24s.548-.108.829-.24a7.159 7.159 0 0 0 1.048-.625 11.775 11.775 0 0 0 2.517-2.453c1.678-2.195 3.061-5.513 2.465-9.99a1.541 1.541 0 0 0-1.044-1.263 62.467 62.467 0 0 0-2.887-.87C9.843.266 8.69 0 8 0zm0 5a1.5 1.5 0 0 1 .5 2.915l.385 1.99a.5.5 0 0 1-.491.595h-.788a.5.5 0 0 1-.49-.595l.384-1.99A1.5 1.5 0 0 1 8 5z"/>
+                        </svg>
+                        Generate Script
+                    </button>
+                </div>
+            </div>
+            <div class="card-body">
+                <div id="spinner" class="spinner"></div>
+                <textarea id="code-output" readonly></textarea>
+                <div class="text-center mt-3">
+                    <button class="btn btn-primary btn-icon" id="copy-script-btn">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                            <path d="M4 1.5H3a2 2 0 0 0-2 2V14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V3.5a2 2 0 0 0-2-2h-1v1h1a1 1 0 0 1 1 1V14a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V3.5a1 1 0 0 1 1-1h1v-1z"/>
+                            <path d="M9.5 1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-3a.5.5 0 0 1-.5-.5v-1a.5.5 0 0 1 .5-.5h3zm-3-1A1.5 1.5 0 0 0 5 1.5v1A1.5 1.5 0 0 0 6.5 4h3A1.5 1.5 0 0 0 11 2.5v-1A1.5 1.5 0 0 0 9.5 0h-3z"/>
+                        </svg>
+                        Copy Script
+                    </button>
+                    <button class="btn btn-success btn-icon" id="download-script-btn">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                            <path d="M.5 9.9a.5.5 0 0 1 .5.5v2.5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-2.5a.5.5 0 0 1 1 0v2.5a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2v-2.5a.5.5 0 0 1 .5-.5z"/>
+                            <path d="M7.646 11.854a.5.5 0 0 0 .708 0l3-3a.5.5 0 0 0-.708-.708L8.5 10.293V1.5a.5.5 0 0 0-1 0v8.793L5.354 8.146a.5.5 0 1 0-.708.708l3 3z"/>
+                        </svg>
+                        Download Script
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="notification" id="notification">
+        <div class="notification-icon"></div>
+        <div class="notification-content"></div>
+    </div>
+    
+    <button class="theme-toggle" id="theme-toggle">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+            <path d="M8 11a3 3 0 1 1 0-6 3 3 0 0 1 0 6zm0 1a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM8 0a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 0zm0 13a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 13zm8-5a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2a.5.5 0 0 1 .5.5zM3 8a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2A.5.5 0 0 1 3 8zm10.657-5.657a.5.5 0 0 1 0 .707l-1.414 1.415a.5.5 0 1 1-.707-.708l1.414-1.414a.5.5 0 0 1 .707 0zm-9.193 9.193a.5.5 0 0 1 0 .707L3.05 13.657a.5.5 0 0 1-.707-.707l1.414-1.414a.5.5 0 0 1 .707 0zm9.193 2.121a.5.5 0 0 1-.707 0l-1.414-1.414a.5.5 0 0 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .707zM4.464 4.465a.5.5 0 0 1-.707 0L2.343 3.05a.5.5 0 1 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .708z"/>
+        </svg>
+    </button>
+    
+    <footer>
+        <div class="container">
+            <p>PSH MODS Advanced Script Builder © 2025</p>
+            <p class="mt-3">Created BY <a href="#">(Ankit Sahani) PSH MODS</a></p>
+        </div>
+    </footer>
+    
+    <script>
+        // Anti-Logging Code Template (shortened version for display)
+        const ANTI_LOGGING_CODE = `local VarName_Ran=90
+local char, Tostring, Char, gmatc, ToNumber
+local KwtRv={}
+KwtRv["\\x4d\\x7f\\xfd"]="s"
+KwtRv["\\x57\\x0a\\xf8\\x03\\x1f"]="n"
+KwtRv["\\x45\\x58\\x60"]="a"
+KwtRv["\\x66\\x68\\x8a"]="t"
+KwtRv["\\x50\\xf4\\x2f"]="r"
+KwtRv["\\x14\\x43\\x7b\\x5d\\xa6"]="i"
+KwtRv["\\xdd\\xf5\\xd6\\xd2\\x24"]="o"
+KwtRv["\\xa4\\xa9\\x72\\x27\\x63"]="m"
+KwtRv["\\x94\\x59\\x51"]="u"
+KwtRv["\\xa9\\x59\\x72\\x67\\x83"]="b"
+KwtRv["\\x4b\\x44\\x16\\x94\\x75"]="g"
+KwtRv["\\x92\\xe6\\x0b\\xd3\\x34"]="c"
+KwtRv["\\x40\\x63\\x9e\\xd0"]="h"
+KwtRv["\\xc4\\xd9\\xc6\\xf7\\xe1"]="e"`;
+
+        // Fast Anti-Logging Short Code - optimized for embedding in functions
+        const FAST_ANTI_LOGGING = `
+    local _0c = string.rep(string.char(0x0),10,1)
+    pcall(function() _ENV[string.char(255,255,255)] = nil end)
+    debug.setmetatable(nil,{})`;
+
+
+        // Script data
+        let scriptFunctions = [];
+        let editingIndex = -1;
+        let isDarkMode = false;
+        
+        // DOM elements
+        const functionsList = document.getElementById('functions-list');
+        const noFunctionsMsg = document.getElementById('no-functions-msg');
+        const functionFormCard = document.getElementById('function-form-card');
+        const functionForm = document.getElementById('function-form');
+        const formTitle = document.getElementById('form-title');
+        const functionIndexInput = document.getElementById('function-index');
+        const functionNameInput = document.getElementById('function-name');
+        const classNameInput = document.getElementById('class-name');
+        const fieldOffsetInput = document.getElementById('field-offset');
+        const dataTypeInput = document.getElementById('data-type');
+        const refineTypeInput = document.getElementById('refine-type');
+        const refineOptions = document.getElementById('refine-options');
+        const refineValueInput = document.getElementById('refine-value');
+        const editTypeInput = document.getElementById('edit-type');
+        const editOptions = document.getElementById('edit-options');
+        const freezeOptions = document.getElementById('freeze-options');
+        const editValueInput = document.getElementById('edit-value');
+        const codeOutput = document.getElementById('code-output');
+        const notification = document.getElementById('notification');
+        const notificationIcon = document.querySelector('.notification-icon');
+        const notificationContent = document.querySelector('.notification-content');
+        const spinner = document.getElementById('spinner');
+        const themeToggle = document.getElementById('theme-toggle');
+        const antiLoggingToggle = document.getElementById('anti-logging');
+        const functionSecurityToggle = document.getElementById('func-security');
+        const obfuscateValuesToggle = document.getElementById('obfuscate-values');
+        const tabs = document.querySelectorAll('.tab');
+        const tabContents = document.querySelectorAll('.tab-content');
+        
+        // Button event listeners
+        document.getElementById('add-function-btn').addEventListener('click', showAddFunctionForm);
+        document.getElementById('cancel-btn').addEventListener('click', hideForm);
+        document.getElementById('generate-script-btn').addEventListener('click', generateScript);
+        document.getElementById('copy-script-btn').addEventListener('click', copyScript);
+        document.getElementById('download-script-btn').addEventListener('click', downloadScript);
+        themeToggle.addEventListener('click', toggleTheme);
+        
+        // Tab functionality
+        tabs.forEach(tab => {
+            tab.addEventListener('click', function() {
+                // Remove active class from all tabs
+                tabs.forEach(t => t.classList.remove('active'));
+                
+                // Add active class to clicked tab
+                this.classList.add('active');
+                
+                // Hide all tab contents
+                tabContents.forEach(content => content.classList.remove('active'));
+                
+                // Show the corresponding tab content
+                const tabId = this.getAttribute('data-tab');
+                document.querySelector(`.tab-content[data-tab="${tabId}"]`).classList.add('active');
+            });
+        });
+        
+        // Function filters
+        document.querySelectorAll('.function-filter').forEach(filter => {
+            filter.addEventListener('click', function() {
+                // Remove active class from all filters
+                document.querySelectorAll('.function-filter').forEach(f => {
+                    f.classList.remove('active');
+                });
+                
+                // Add active class to clicked filter
+                this.classList.add('active');
+                
+                // Filter functions
+                filterFunctions(this.getAttribute('data-filter'));
+            });
+        });
+        
+        // Check for saved theme preference
+        if (localStorage.getItem('psh-mods-theme') === 'dark') {
+            document.documentElement.setAttribute('data-theme', 'dark');
+            isDarkMode = true;
+            updateThemeIcon();
+        }
+        
+        // Toggle theme function
+        function toggleTheme() {
+            isDarkMode = !isDarkMode;
+            if (isDarkMode) {
+                document.documentElement.setAttribute('data-theme', 'dark');
+                localStorage.setItem('psh-mods-theme', 'dark');
+            } else {
+                document.documentElement.removeAttribute('data-theme');
+                localStorage.setItem('psh-mods-theme', 'light');
+            }
+            updateThemeIcon();
+        }
+        
+        // Update theme icon
+        function updateThemeIcon() {
+            themeToggle.innerHTML = isDarkMode ? 
+                '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="M6 .278a.768.768 0 0 1 .08.858 7.208 7.208 0 0 0-.878 3.46c0 4.021 3.278 7.277 7.318 7.277.527 0 1.04-.055 1.533-.16a.787.787 0 0 1 .81.316.733.733 0 0 1-.031.893A8.349 8.349 0 0 1 8.344 16C3.734 16 0 12.286 0 7.71 0 4.266 2.114 1.312 5.124.06A.752.752 0 0 1 6 .278z"/></svg>' :
+                '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="M8 11a3 3 0 1 1 0-6 3 3 0 0 1 0 6zm0 1a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM8 0a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 0zm0 13a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 13zm8-5a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2a.5.5 0 0 1 .5.5zM3 8a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2A.5.5 0 0 1 3 8zm10.657-5.657a.5.5 0 0 1 0 .707l-1.414 1.415a.5.5 0 1 1-.707-.708l1.414-1.414a.5.5 0 0 1 .707 0zm-9.193 9.193a.5.5 0 0 1 0 .707L3.05 13.657a.5.5 0 0 1-.707-.707l1.414-1.414a.5.5 0 0 1 .707 0zm9.193 2.121a.5.5 0 0 1-.707 0l-1.414-1.414a.5.5 0 0 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .707zM4.464 4.465a.5.5 0 0 1-.707 0L2.343 3.05a.5.5 0 1 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .708z"/></svg>';
+        }
+        
+        // Filter functions
+        function filterFunctions(filter) {
+            if (scriptFunctions.length === 0) return;
+            
+            // Show all functions if "all" filter is selected
+            if (filter === 'all') {
+                document.querySelectorAll('.function-item').forEach(item => {
+                    item.style.display = 'block';
+                });
+                return;
+            }
+            
+            // Hide/show functions based on filter
+            document.querySelectorAll('.function-item').forEach(item => {
+                const functionIndex = parseInt(item.getAttribute('data-index'));
+                const func = scriptFunctions[functionIndex];
+                
+                // Define what constitutes each filter type
+                let isEdit = func.editType !== '1';  // Not "No editing"
+                let isFreeze = func.editType === '4' || func.editType === '5';  // Edit and freeze or Custom edit with auto-freeze
+                let isSearch = func.editType === '1';  // "No editing (search only)"
+                let isSecurity = func.security === true; // Has security enabled
+                
+                if ((filter === 'edit' && isEdit) ||
+                    (filter === 'freeze' && isFreeze) ||
+                    (filter === 'search' && isSearch) ||
+                    (filter === 'security' && isSecurity)) {
+                    item.style.display = 'block';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        }
+        
+        // Form change listeners
+        refineTypeInput.addEventListener('change', function() {
+            if (this.value === '2') {
+                refineOptions.classList.remove('hidden');
+            } else {
+                refineOptions.classList.add('hidden');
+            }
+        });
+        
+        editTypeInput.addEventListener('change', function() {
+            if (this.value === '2' || this.value === '4' || this.value === '5') {
+                editOptions.classList.remove('hidden');
+            } else {
+                editOptions.classList.add('hidden');
+            }
+            
+            if (this.value === '4' || this.value === '5') {
+                freezeOptions.classList.remove('hidden');
+            } else {
+                freezeOptions.classList.add('hidden');
+            }
+        });
+        
+        // Form submit handler
+        functionForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            saveFunction();
+        });
+        
+        // Show add function form
+        function showAddFunctionForm() {
+            formTitle.textContent = 'Add New Function';
+            functionIndexInput.value = '-1';
+            functionForm.reset();
+            refineOptions.classList.add('hidden');
+            editOptions.classList.add('hidden');
+            freezeOptions.classList.add('hidden');
+            functionFormCard.classList.remove('hidden');
+            
+            // Make first tab active
+            tabs.forEach(tab => tab.classList.remove('active'));
+            tabs[0].classList.add('active');
+            
+            // Show first tab content
+            tabContents.forEach(content => content.classList.remove('active'));
+            tabContents[0].classList.add('active');
+            
+            // Default security settings
+            functionSecurityToggle.checked = true;
+            obfuscateValuesToggle.checked = false;
+            
+            // Scroll to form
+            functionFormCard.scrollIntoView({ behavior: 'smooth' });
+        }
+        
+        // Show edit function form
+        function showEditFunctionForm(index) {
+            const func = scriptFunctions[index];
+            
+            formTitle.textContent = 'Edit Function';
+            functionIndexInput.value = index;
+            functionNameInput.value = func.name;
+            classNameInput.value = func.class;
+            fieldOffsetInput.value = func.offset;
+            dataTypeInput.value = func.dataType;
+            refineTypeInput.value = func.refineType;
+            refineValueInput.value = func.refineValue || '';
+            editTypeInput.value = func.editType;
+            editValueInput.value = func.editValue || '';
+            
+            // Set freeze type if available
+            if (func.freezeType) {
+                document.querySelector(`input[name="freeze-type"][value="${func.freezeType}"]`).checked = true;
+            }
+            
+            // Set auto unfreeze if available
+            if (func.autoUnfreeze !== undefined) {
+                document.getElementById('auto-unfreeze').checked = func.autoUnfreeze;
+            }
+            
+            // Set security settings
+            functionSecurityToggle.checked = func.security !== false;
+            obfuscateValuesToggle.checked = func.obfuscateValues === true;
+            
+            // Show/hide conditional sections
+            if (func.refineType === '2') {
+                refineOptions.classList.remove('hidden');
+            } else {
+                refineOptions.classList.add('hidden');
+            }
+            
+            if (func.editType === '2' || func.editType === '4' || func.editType === '5') {
+                editOptions.classList.remove('hidden');
+            } else {
+                editOptions.classList.add('hidden');
+            }
+            
+            if (func.editType === '4' || func.editType === '5') {
+                freezeOptions.classList.remove('hidden');
+            } else {
+                freezeOptions.classList.add('hidden');
+            }
+            
+            functionFormCard.classList.remove('hidden');
+            
+            // Make first tab active
+            tabs.forEach(tab => tab.classList.remove('active'));
+            tabs[0].classList.add('active');
+            
+            // Show first tab content
+            tabContents.forEach(content => content.classList.remove('active'));
+            tabContents[0].classList.add('active');
+            
+            // Scroll to form
+            functionFormCard.scrollIntoView({ behavior: 'smooth' });
+        }
+        
+        // Hide form
+        function hideForm() {
+            functionFormCard.classList.add('hidden');
+        }
+        
+        // Save function
+        function saveFunction() {
+            const index = parseInt(functionIndexInput.value);
+            
+            // Get data type name for display
+            const dataTypeSelect = document.getElementById('data-type');
+            const dataTypeName = dataTypeSelect.options[dataTypeSelect.selectedIndex].text;
+            
+            // Get selected freeze type
+            let freezeType = 'NORMAL';
+            document.querySelectorAll('input[name="freeze-type"]').forEach(input => {
+                if (input.checked) {
+                    freezeType = input.value;
+                }
+            });
+            
+            // Get auto unfreeze setting
+            const autoUnfreeze = document.getElementById('auto-unfreeze').checked;
+            
+            // Get security settings
+            const security = functionSecurityToggle.checked;
+            const obfuscateValues = obfuscateValuesToggle.checked;
+            
+            // Create function object
+            const func = {
+                name: functionNameInput.value,
+                class: classNameInput.value,
+                offset: fieldOffsetInput.value,
+                dataType: dataTypeInput.value,
+                dataTypeName: dataTypeName,
+                refineType: refineTypeInput.value,
+                refineValue: refineTypeInput.value === '2' ? refineValueInput.value : null,
+                editType: editTypeInput.value,
+                editValue: (editTypeInput.value === '2' || editTypeInput.value === '4' || editTypeInput.value === '5') ? editValueInput.value : null,
+                freezeType: freezeType,
+                autoUnfreeze: autoUnfreeze,
+                security: security,
+                obfuscateValues: obfuscateValues
+            };
+            
+            if (index === -1) {
+                // Add new function
+                scriptFunctions.push(func);
+                showNotification('Function added successfully!', 'success');
+            } else {
+                // Update existing function
+                scriptFunctions[index] = func;
+                showNotification('Function updated successfully!', 'success');
+            }
+            
+            // Hide form and update list
+            hideForm();
+            updateFunctionsList();
+        }
+        
+        // Update functions list
+        function updateFunctionsList() {
+            functionsList.innerHTML = '';
+            
+            if (scriptFunctions.length === 0) {
+                functionsList.appendChild(noFunctionsMsg);
+                return;
+            }
+            
+            scriptFunctions.forEach((func, index) => {
+                const li = document.createElement('li');
+                li.className = 'function-item fade-in';
+                li.setAttribute('data-index', index);
+                
+                // Get refine and edit descriptions
+                const refineDesc = getRefineDescription(func);
+                const editDesc = getEditDescription(func);
+                
+                // Determine function type for badges
+                const hasFunctionBadges = [];
+                
+                if (func.editType === '1') {
+                    hasFunctionBadges.push('<span class="badge badge-info">Search</span>');
+                }
+                
+                if (func.editType !== '1') {
+                    hasFunctionBadges.push('<span class="badge badge-primary">Edit</span>');
+                }
+                
+                if (func.editType === '4' || func.editType === '5') {
+                    hasFunctionBadges.push('<span class="badge badge-success">Freeze</span>');
+                }
+                
+                if (func.security) {
+                    hasFunctionBadges.push('<span class="badge badge-security">Secured</span>');
+                }
+                
+                li.innerHTML = `
+                    <div class="function-header">
+                        <div class="function-title">
+                            ${func.name}
+                            ${hasFunctionBadges.join('')}
+                        </div>
+                        <div class="function-actions">
+                            <button class="btn btn-primary btn-sm edit-btn" data-index="${index}">Edit</button>
+                            <button class="btn btn-danger btn-sm delete-btn" data-index="${index}">Delete</button>
+                        </div>
+                    </div>
+                    <div class="function-details">
+                        <div>Class: <strong>${func.class}</strong> | Offset: <strong>${func.offset}</strong> | Type: <strong>${func.dataTypeName}</strong></div>
+                        <div>Refine: ${refineDesc}</div>
+                        <div>Edit: ${editDesc}</div>
+                        ${func.security ? '<div>Security: <strong>Anti-Logging Enabled</strong>' + (func.obfuscateValues ? ' | <strong>Values Obfuscated</strong>' : '') + '</div>' : ''}
+                    </div>
+                `;
+                
+                functionsList.appendChild(li);
+                
+                // Add event listeners to the new buttons
+                li.querySelector('.edit-btn').addEventListener('click', function() {
+                    showEditFunctionForm(this.getAttribute('data-index'));
+                });
+                
+                li.querySelector('.delete-btn').addEventListener('click', function() {
+                    deleteFunction(this.getAttribute('data-index'));
+                });
+            });
+        }
+        
+        // Delete function
+        function deleteFunction(index) {
+            if (confirm('Are you sure you want to delete this function?')) {
+                scriptFunctions.splice(index, 1);
+                updateFunctionsList();
+                showNotification('Function deleted successfully!', 'success');
+            }
+        }
+        
+        // Get refine description text
+        function getRefineDescription(func) {
+            const refineTypes = {
+                '1': 'None',
+                '2': `Exact (${func.refineValue})`,
+                '3': 'Ask at runtime',
+                '4': 'Subtract 1',
+                '5': 'Add 1'
+            };
+            
+            return refineTypes[func.refineType] || 'None';
+        }
+        
+        // Get edit description text
+        function getEditDescription(func) {
+            const editTypes = {
+                '1': 'None (search only)',
+                '2': `Set to ${func.editValue}`,
+                '3': 'Ask at runtime',
+                '4': `Freeze at ${func.editValue} (${func.freezeType})`,
+                '5': `Custom edit with freeze toggle (${func.freezeType})`
+            };
+            
+            return editTypes[func.editType] || 'None';
+        }
+        
+        // Generate Anti-Logging function wrapper
+        function generateAntiLoggingWrapper(funcCode, funcName, isOptimized = false) {
+            if (isOptimized) {
+                return `function ${funcName}()
+    ${FAST_ANTI_LOGGING}
+    ${funcCode}
+end`;
+            } else {
+                return `function ${funcName}()
+    local a, b, c = string.rep(string.rep(string.rep(string.char(255, 255, 255, 255, 255, 255), 10), 10), 1), gg.refineNumber, "-"
+    for i = 1, 5 do
+        b(c, a, a, a, a)
+    end
+    
+    local wo = debug.traceback()
+    if string.len(wo) >= 125 then 
+        wo = wo:gsub(gg.getFile(),"")
+    end
+    
+    ${funcCode}
+end`;
+            }
+        }
+        
+        // Generate per-function anti-logging code
+        function generateFunctionAntiLogging(security, obfuscateValues = false) {
+            if (!security) return '';
+            
+            // Lightweight anti-logging for individual functions
+            let code = '    local a, b = string.char(0,0,0,0), pcall\n';
+            code += '    b(function() _ENV[string.char(255)] = nil end)\n';
+            if (obfuscateValues) {
+                code += '    local _VR, _VM = math.random(1,999), {}\n';
+                code += '    local function _VE(v) return v + _VR end\n';
+                code += '    local function _VD(v) return v - _VR end\n';
+            }
+            return code;
+        }
+        
+        // Obfuscate a value
+        function obfuscateValue(value, varName) {
+            return `_VD(${parseInt(value) + Math.floor(Math.random() * 1000)})`;
+        }
+        
+        // Generate the header
+        function generateScriptHeader(scriptName, scriptAuthor, scriptDesc, includeAntiLogging) {
+            let header = `-- ${scriptName}\n`;
+            header += `-- Created by ${scriptAuthor}\n`;
+            header += `-- Date: ${new Date().toISOString().split('T')[0]}\n`;
+            
+            if (scriptDesc) {
+                header += `-- ${scriptDesc}\n`;
+            }
+            
+            return header;
+        }
+        
+        // Generate script
+        function generateScript() {
+            if (scriptFunctions.length === 0) {
+                showNotification('Add some functions first!', 'error');
+                return;
+            }
+            
+            spinner.classList.add('show');
+            
+            setTimeout(() => {
+                const scriptName = document.getElementById('script-name').value || 'PSH MODS Script';
+                const scriptAuthor = document.getElementById('script-author').value || 'PSH MODS';
+                const scriptDesc = document.getElementById('script-desc').value || '';
+                const includeAntiLogging = document.getElementById('anti-logging').checked;
+                const currentDate = new Date().toISOString().split('T')[0];
+                
+                // Start with header
+                let script = generateScriptHeader(scriptName, scriptAuthor, scriptDesc, includeAntiLogging);
+                
+                // Add anti-logging code if enabled
+                if (includeAntiLogging) {
+                    script += `local a1, a2, a3 = '', 0, string.sub
+
+repeat
+    a2 = a2 + 1
+    a1 = a1 .. "0"
+until a2 == 999
+
+if tostring(a3) == tostring(string.rep) or (a1 ~= ("0"):rep(999)) then
+    return gg.alert("⚠️ Logger Detected! Protection Activated ⚠️")
+end
+
+local function checkHook()
+    local funcs = {gg.alert, os.clock, string.format, debug.getinfo}
+    for _, func in ipairs(funcs) do
+        if tostring(func):match("function: builtin") then
+            return true
+        end
+    end
+    return false
+end
+
+if checkHook() then
+    while true do end -- If a hook is detected, the script will freeze
+end
+
+local start_time = os.clock()
+
+local function spammer()
+    local bigText = ("0000"):rep(99999)
+    for _ = 1, 200 do
+        debug.getinfo(6795, nil, bigText)
+    end
+end
+
+spammer()
+
+local elapsed_time = os.clock() - start_time
+if elapsed_time > 0.100 then 
+    gg.alert("⚠️ Logger Detected! PSH MODS Protection Active ⚠️") 
+    while true do
+        spammer()
+    end
+end
+
+local function detectLogger()
+    local logMethods = {"print", "io.open", "debug.getinfo", "debug.traceback"}
+    for _, v in ipairs(logMethods) do
+        local f = _G[v]
+        if f and tostring(f):match("function: builtin") then
+            return true
+        end
+    end
+    return false
+end
+
+if detectLogger() then
+    gg.alert("⚠️ Logger Detected! Protection Engaged ⚠️")
+    while true do end -- Infinite loop if a logger is detected
+end
+
+-- Anti Hook Tool
+function Replace_Number(stra)
+    for s = 49, 57 do
+        stra = stra:gsub(string.char(s - 1), string.char(math.random(49, 55)))
+    end
+    return stra
+end
+
+local _Files_ = gg.getFile()
+local File_in = {gg.getFile():gsub(".-/", "")}
+io.open(gg.getFile(), "w")
+os.remove(gg.getFile())
+
+if not io.open(gg.getFile()) then
+    gg.alert("🔒 Anti Hook Activated", "")
+    return 0
+end
+
+do
+    Search = gg.searchNumber
+    Sethook = os.clock()
+
+    local function error()
+        while true do 
+            for i = 1, 1 / 0 do 
+                AiChaCha() 
+            end
+        end
+        if true then return 0 end
+        if true then return end
+        if true then return end
+    end
+
+    local charbase = {}
+    for _G_ = 0, 255 do 
+        charbase[_G_] = string.char(_G_)
+    end
+end
+
+while pcall(load("os.exit()")) or not tostring(os.exit):find("gg%.exit") do
+    gg.alert("🚨 Blocked GG Logger 🚨")
+end
+
+local AntiLoad = function(code)
+    local Num = 0
+    local TakeCode = function(Code)
+        local num2 = Num + 1
+        Num = num2
+        return code[Num]
+    end
+    return TakeCode
+end
+
+local code = {" ", " ", " "}
+assert(load(AntiLoad(code)))()
+
+local function ExitProtection()
+    while true do
+        os.exit()
+        _ENV = nil
+    end
+    return
+end
+
+io.input(gg.getFile())
+os.remove(gg.getFile())
+
+if not loadfile(gg.getFile()) then
+    io.output(gg.getFile())
+    io.write(io.read("*a"), "XYAB")
+    return ExitProtection()
+end
+
+io.output(gg.getFile())
+io.write(io.read("*a"), "ZZZXZ")
+os.rename(gg.getFile(), "/storage/emulated/0/Android/XXX")
+gg.setVisible(false)
+os.rename("/storage/emulated/0/Android/XXX", "/storage/emulated/0/XXX")
+
+if not loadfile(gg.getFile()) then
+    os.rename("/storage/emulated/0/XXX", gg.getFile())
+    return ExitProtection()
+end
+
+if (nil) then 
+    if (true) then gg(nil) end 
+end
+
+os.rename("/storage/emulated/0/XXX", gg.getFile())
+io.input(gg.getFile(), "r")
+os.remove(gg.getFile())
+
+local VarName_Ran=math.random(90,120)
+local char, Tostring, Char, gmatc, ToNumber
+local KwtRv={}
+KwtRv["\\x4d\\x7f\\xfd"]="s"
+KwtRv["\\x57\\x0a\\xf8\\x03\\x1f"]="n"
+KwtRv["\\x45\\x58\\x60"]="a"
+KwtRv["\\x66\\x68\\x8a"]="t"
+KwtRv["\\x50\\xf4\\x2f"]="r"
+KwtRv["\\x14\\x43\\x7b\\x5d\\xa6"]="i"
+KwtRv["\\xdd\\xf5\\xd6\\xd2\\x24"]="o"
+KwtRv["\\xa4\\xa9\\x72\\x27\\x63"]="m"
+KwtRv["\\x94\\x59\\x51"]="u"
+KwtRv["\\xa9\\x59\\x72\\x67\\x83"]="b"
+KwtRv["\\x4b\\x44\\x16\\x94\\x75"]="g"
+KwtRv["\\x92\\xe6\\x0b\\xd3\\x34"]="c"
+KwtRv["\\x40\\x63\\x9e\\xd0"]="h"
+KwtRv["\\xc4\\xd9\\xc6\\xf7\\xe1"]="e"
+local skjtRv=function(Table)
+    local data=""
+    for index = (#KwtRv)^(#KwtRv), #Table do
+        data=data..KwtRv[Table[index]]
+    end
+    return data
+end
+
+local x = function() end
+local Lock = {
+  debug.getinfo(gg.toast).short_src,
+  debug.getinfo(os.exit).short_src,
+  debug.getinfo(gg.searchNumber).short_src,
+  debug.getinfo(x).short_src
+}
+for k, v in pairs(Lock) do
+  if v ~= "foreign" and 
+     v ~= "referencingvalues" and 
+     v ~= debug.getinfo(1).short_src and
+     v ~= gg.getFile() then
+    while true do os.exit() end
+  end
+end
+
+local s = {} 
+for ii = 1, 10 do 
+    s[ii] = string.char(255, 255, 255)
+end 
+for iii, i in pairs({debug.traceback, gg.searchNumber, gg.getResults}) do 
+    pcall(i, s) 
+end\n\n`;
+                }
+                
+                script += `gg.setVisible(false)\n`;
+                script += `print("===============================================")\n`;
+                script += `print("▶️ ${scriptName}")\n`;
+                script += `print("👤 Created by ${scriptAuthor}")\n`;
+                script += `print("📅 Date: ${currentDate}")\n`;
+                script += `print("===============================================")\n\n`;
+                
+                script += `-- Global variables for frozen values\n`;
+                script += `FROZEN_VALUES = {}\n\n`;
+                
+                script += `-- Core function to search for class field values\n`;
+                script += `function valueFromClass(className, offset, valueType)\n`;
+                
+                if (includeAntiLogging) {
+                    script += generateFunctionAntiLogging(true);
+                }
+                
+                script += `    gg.setVisible(false)\n`;
+                script += `    gg.clearResults()\n`;
+                script += `    \n`;
+                script += `    -- Convert offset if needed\n`;
+                script += `    if type(offset) == "string" then\n`;
+                script += `        if offset:sub(1, 2) == "0x" then\n`;
+                script += `            offset = tonumber(offset, 16)\n`;
+                script += `        else\n`;
+                script += `            offset = tonumber(offset)\n`;
+                script += `        end\n`;
+                script += `    end\n`;
+                script += `    \n`;
+                script += `    -- Search for class in metadata\n`;
+                script += `    gg.setRanges(gg.REGION_OTHER | gg.REGION_C_ALLOC | gg.REGION_ANONYMOUS)\n`;
+                script += `    local gmdx = gg.getRangesList("global-metadata.dat")\n`;
+                script += `    local gmds, gmde = nil, nil\n`;
+                script += `    \n`;
+                script += `    if #(gmdx) ~= 0 then\n`;
+                script += `        gmds = gg.getRangesList("global-metadata.dat")[1].start\n`;
+                script += `        gmde = gg.getRangesList("global-metadata.dat")[1]["end"]\n`;
+                script += `    end\n\n`;
+                script += `    ::PCFS::\n`;
+                script += `    gg.clearResults()\n`;
+                script += `    gg.searchNumber(":" .. className, 1, false, gg.SIGN_EQUAL, gmds, gmde)\n\n`;
+                script += `    if gg.getResultsCount() == 0 and gmds ~= nil then\n`;
+                script += `        gmds = nil\n`;
+                script += `        gmde = nil\n`;
+                script += `        goto PCFS\n`;
+                script += `    end\n`;
+                script += `    \n`;
+                script += `    if gg.getResultsCount() == 0 and gmds == nil then\n`;
+                script += `        gg.toast("Class '" .. className .. "' Not Found")\n`;
+                script += `        return false\n`;
+                script += `    end\n\n`;
+                script += `    -- Process results\n`;
+                script += `    local x = gg.getResults(1)\n`;
+                script += `    gg.getResults(gg.getResultsCount())\n`;
+                script += `    gg.refineNumber(tonumber(x[1].value), 1)\n`;
+                script += `    x = gg.getResults(gg.getResultsCount())\n`;
+                script += `    gg.clearResults()\n`;
+                script += `    \n`;
+                script += `    for i, v in ipairs(x) do\n`;
+                script += `        x[i].address = x[i].address - 1\n`;
+                script += `        x[i].flags = 1\n`;
+                script += `    end\n`;
+                script += `    \n`;
+                script += `    x = gg.getValues(x)\n`;
+                script += `    local a = {}\n`;
+                script += `    local aa = 1\n`;
+                script += `    \n`;
+                script += `    for i, v in pairs(x) do\n`;
+                script += `        if x[i].value == 0 then\n`;
+                script += `            a[aa] = {}\n`;
+                script += `            a[aa].address = x[i].address\n`;
+                script += `            a[aa].flags = 1\n`;
+                script += `            aa = aa + 1\n`;
+                script += `        end\n`;
+                script += `    end\n\n`;
+                script += `    if #(a) == 0 then\n`;
+                script += `        gg.toast("Class Name With Pointer Not Found")\n`;
+                script += `        return false\n`;
+                script += `    end\n\n`;
+                script += `    -- Find class pointers in memory\n`;
+                script += `    x = nil\n`;
+                script += `    for i, v in ipairs(a) do\n`;
+                script += `        a[i].address = a[i].address + #(className) + 1\n`;
+                script += `        a[i].flags = 1\n`;
+                script += `    end\n`;
+                script += `    \n`;
+                script += `    a = gg.getValues(a)\n`;
+                script += `    local ba = {}\n`;
+                script += `    local bb = 1\n`;
+                script += `    \n`;
+                script += `    for i, v in ipairs(a) do\n`;
+                script += `        if a[i].value == 0 then\n`;
+                script += `            ba[bb] = {}\n`;
+                script += `            ba[bb].address = a[i].address\n`;
+                script += `            ba[bb].flags = 1\n`;
+                script += `            bb = bb + 1\n`;
+                script += `        end\n`;
+                script += `    end\n\n`;
+                script += `    if #(ba) == 0 then\n`;
+                script += `        gg.toast("Class Name With Pointer Not Found")\n`;
+                script += `        return false\n`;
+                script += `    end\n\n`;
+                script += `    -- Process pointers\n`;
+                script += `    a = nil\n`;
+                script += `    for i, v in ipairs(ba) do\n`;
+                script += `        ba[i].address = ba[i].address - #(className)\n`;
+                script += `        ba[i].flags = 1\n`;
+                script += `    end\n`;
+                script += `    \n`;
+                script += `    gg.loadResults(ba)\n`;
+                script += `    gg.searchPointer(0)\n\n`;
+                script += `    if gg.getResultsCount() == 0 then\n`;
+                script += `        gg.toast("No Pointer Results From Class Name")\n`;
+                script += `        return false\n`;
+                script += `    end\n\n`;
+                script += `    -- Process architecture-specific\n`;
+                script += `    local is64 = gg.getTargetInfo().x64\n`;
+                script += `    \n`;
+                script += `    if is64 then\n`;
+                script += `        -- 64-bit processing\n`;
+                script += `        x = gg.getResults(gg.getResultsCount())\n`;
+                script += `        gg.clearResults()\n`;
+                script += `        local xx = {}\n`;
+                script += `        local xxx = {}\n`;
+                script += `        \n`;
+                script += `        for i, v in ipairs(x) do\n`;
+                script += `            xx[i] = {}\n`;
+                script += `            xx[i].address = v.address + 0x38\n`;
+                script += `            xx[i].flags = 32\n`;
+                script += `            xxx[i] = {}\n`;
+                script += `            xxx[i].address = v.address + 0x30\n`;
+                script += `            xxx[i].flags = 32\n`;
+                script += `        end\n`;
+                script += `        \n`;
+                script += `        xx = gg.getValues(xx)\n`;
+                script += `        xxx = gg.getValues(xxx)\n`;
+                script += `        local xxxx = {}\n`;
+                script += `        local j = 0\n`;
+                script += `        \n`;
+                script += `        for i, v in ipairs(xx) do\n`;
+                script += `            if v.value == xxx[i].value and #(tostring(v.value)) > 11 then\n`;
+                script += `                j = j + 1\n`;
+                script += `                xxxx[j] = v.value\n`;
+                script += `            end\n`;
+                script += `        end\n`;
+                script += `        \n`;
+                script += `        if j == 0 then\n`;
+                script += `            gg.toast("No Valid Pointer Results")\n`;
+                script += `            return false\n`;
+                script += `        end\n`;
+                script += `        \n`;
+                script += `        x = nil\n`;
+                script += `        xx = nil\n`;
+                script += `        gg.setRanges(gg.REGION_ANONYMOUS)\n`;
+                script += `        local i = 1\n`;
+                script += `        \n`;
+                script += `        while i <= j do\n`;
+                script += `            if i > j then break end\n`;
+                script += `            gg.clearResults()\n`;
+                script += `            gg.searchNumber(tonumber(xxxx[i]), 32)\n`;
+                script += `            \n`;
+                script += `            if gg.getResultsCount() == 0 then\n`;
+                script += `                i = i + 1\n`;
+                script += `                goto CONTINUE\n`;
+                script += `            end\n`;
+                script += `            \n`;
+                script += `            xx = gg.getResults(gg.getResultsCount())\n`;
+                script += `            for w = 1, #(xx) do\n`;
+                script += `                for asdf = 1, #(xxx) do\n`;
+                script += `                    if xx[w].address > xxx[asdf].address + 100 or xx[w].address < xxx[asdf].address - 100 then\n`;
+                script += `                        xx[w].name = "PSH_FIELD"\n`;
+                script += `                    else\n`;
+                script += `                        xx[w].name = "DELETE"\n`;
+                script += `                    end\n`;
+                script += `                end\n`;
+                script += `            end\n`;
+                script += `            \n`;
+                script += `            gg.addListItems(xx)\n`;
+                script += `            gg.clearResults()\n`;
+                script += `            i = i + 1\n`;
+                script += `            ::CONTINUE::\n`;
+                script += `        end\n`;
+                script += `    else\n`;
+                script += `        -- 32-bit processing\n`;
+                script += `        x = gg.getResults(gg.getResultsCount())\n`;
+                script += `        gg.clearResults()\n`;
+                script += `        local xxx = {}\n`;
+                script += `        \n`;
+                script += `        for i, v in ipairs(x) do\n`;
+                script += `            xxx[i] = {}\n`;
+                script += `            xxx[i].address = v.address - 8\n`;
+                script += `            xxx[i].flags = 4\n`;
+                script += `        end\n`;
+                script += `        \n`;
+                script += `        gg.loadResults(xxx)\n`;
+                script += `        xxx = nil\n`;
+                script += `        xxx = gg.getResults(gg.getResultsCount(), nil, nil, nil, nil, nil, nil, nil, gg.POINTER_WRITABLE)\n`;
+                script += `        \n`;
+                script += `        if #(xxx) == 0 then\n`;
+                script += `            gg.toast("No Pointer Results From Class Name")\n`;
+                script += `            return false\n`;
+                script += `        end\n`;
+                script += `        \n`;
+                script += `        gg.clearResults()\n`;
+                script += `        gg.setRanges(gg.REGION_ANONYMOUS)\n`;
+                script += `        gg.loadResults(xxx)\n`;
+                script += `        gg.getResults(gg.getResultsCount())\n`;
+                script += `        gg.searchPointer(0)\n`;
+                script += `        \n`;
+                script += `        if gg.getResultsCount() == 0 then\n`;
+                script += `            gg.toast("No Pointer Results From Class Name")\n`;
+                script += `            return false\n`;
+                script += `        end\n`;
+                script += `        \n`;
+                script += `        xx = gg.getResults(gg.getResultsCount())\n`;
+                script += `        for i, v in ipairs(xx) do\n`;
+                script += `            for asdf = 1, #(xxx) do\n`;
+                script += `                if v.address > xxx[asdf].address + 100 or v.address < xxx[asdf].address - 100 then\n`;
+                script += `                    v.name = "PSH_FIELD"\n`;
+                script += `                else\n`;
+                script += `                    v.name = "DELETE"\n`;
+                script += `                end\n`;
+                script += `            end\n`;
+                script += `        end\n`;
+                script += `        \n`;
+                script += `        gg.addListItems(xx)\n`;
+                script += `        gg.clearResults()\n`;
+                script += `    end\n\n`;
+                script += `    -- Apply offset and value type\n`;
+                script += `    local xload = {}\n`;
+                script += `    local remove = {}\n`;
+                script += `    local xxx = 1\n`;
+                script += `    local x = gg.getListItems()\n`;
+                script += `    \n`;
+                script += `    for i, v in ipairs(x) do\n`;
+                script += `        if x[i].name == "PSH_FIELD" then\n`;
+                script += `            xload[xxx] = {}\n`;
+                script += `            xload[xxx].address = x[i].address + offset\n`;
+                script += `            xload[xxx].flags = valueType\n`;
+                script += `            xxx = xxx + 1\n`;
+                script += `        end\n`;
+                script += `    end\n`;
+                script += `    \n`;
+                script += `    xxx = 1\n`;
+                script += `    for i, v in ipairs(x) do\n`;
+                script += `        if x[i].name == "PSH_FIELD" or x[i].name == "DELETE" then\n`;
+                script += `            remove[xxx] = {}\n`;
+                script += `            remove[xxx] = x[i]\n`;
+                script += `            xxx = xxx + 1\n`;
+                script += `        end\n`;
+                script += `    end\n`;
+                script += `    \n`;
+                script += `    xload = gg.getValues(xload)\n`;
+                script += `    gg.removeListItems(remove)\n`;
+                script += `    gg.loadResults(xload)\n`;
+                script += `    \n`;
+                script += `    return true\n`;
+                script += `end\n\n`;
+                
+                // Add unfreeze all function
+                script += `-- Function to unfreeze all values\n`;
+                script += `function unfreezeAll()\n`;
+                if (includeAntiLogging) {
+                    script += generateFunctionAntiLogging(true);
+                }
+                script += `    for key, results in pairs(FROZEN_VALUES) do\n`;
+                script += `        for i, item in ipairs(results) do\n`;
+                script += `            item.freeze = false\n`;
+                script += `        end\n`;
+                script += `        gg.addListItems(results)\n`;
+                script += `        FROZEN_VALUES[key] = nil\n`;
+                script += `    end\n`;
+                script += `    gg.toast("All values unfrozen")\n`;
+                script += `end\n\n`;
+                
+                // Generate each function
+                scriptFunctions.forEach(func => {
+                    // Create a safe function name based on function.name
+                    const safeFuncName = func.name.toLowerCase().replace(/[^a-z0-9]/g, '_');
+                    
+                    script += `-- ${func.name} function\n`;
+                    script += `function ${safeFuncName}()\n`;
+                    
+                    // Add anti-logging to function if enabled
+                    if (includeAntiLogging && func.security) {
+                        script += generateFunctionAntiLogging(true, func.obfuscateValues);
+                    }
+                    
+                    script += `    gg.setVisible(false)\n`;
+                    script += `    gg.toast("${func.name} - Searching...")\n\n`;
+                    
+                    script += `    -- Search for class field\n`;
+                    script += `    if valueFromClass("${func.class}", ${func.offset}, ${func.dataType}) then\n`;
+                    
+                    // Handle refinement
+                    if (func.refineType !== '1') {
+                        script += `        -- Refine results\n`;
+                        
+                        if (func.refineType === '2') {
+                            // Exact value refinement
+                            let refineValue = func.refineValue;
+                            if (func.obfuscateValues && func.security && includeAntiLogging) {
+                                refineValue = obfuscateValue(refineValue, 'refineValue');
+                            }
+                            script += `        gg.refineNumber(${refineValue}, ${func.dataType})\n`;
+                        } else if (func.refineType === '3') {
+                            // Runtime refinement
+                            script += `        local refineInput = gg.prompt({"Enter current value:"}, nil, {"number"})\n`;
+                            script += `        if refineInput == nil then\n`;
+                            script += `            gg.toast("Operation canceled")\n`;
+                            script += `            return\n`;
+                            script += `        end\n\n`;
+                            script += `        local refineValue = tonumber(refineInput[1])\n`;
+                            script += `        gg.refineNumber(refineValue, ${func.dataType})\n`;
+                        } else if (func.refineType === '4') {
+                            // Subtract 1
+                            script += `        local refineInput = gg.prompt({"Enter current value (will subtract 1):"}, nil, {"number"})\n`;
+                            script += `        if refineInput == nil then\n`;
+                            script += `            gg.toast("Operation canceled")\n`;
+                            script += `            return\n`;
+                            script += `        end\n\n`;
+                            script += `        local refineValue = tonumber(refineInput[1]) - 1\n`;
+                            script += `        gg.refineNumber(refineValue, ${func.dataType})\n`;
+                        } else if (func.refineType === '5') {
+                            // Add 1
+                            script += `        local refineInput = gg.prompt({"Enter current value (will add 1):"}, nil, {"number"})\n`;
+                            script += `        if refineInput == nil then\n`;
+                            script += `            gg.toast("Operation canceled")\n`;
+                            script += `            return\n`;
+                            script += `        end\n\n`;
+                            script += `        local refineValue = tonumber(refineInput[1]) + 1\n`;
+                            script += `        gg.refineNumber(refineValue, ${func.dataType})\n`;
+                        }
+                    }
+                    
+                    script += `        -- Get results\n`;
+                    script += `        local results = gg.getResults(9999)\n\n`;
+                    script += `        if #results == 0 then\n`;
+                    script += `            gg.toast("No results found")\n`;
+                    script += `            return\n`;
+                    script += `        end\n\n`;
+                    
+                    // Handle editing
+                    if (func.editType !== '1') {
+                        script += `        -- Edit results\n`;
+                        
+                        if (func.editType === '2') {
+                            // Edit to exact value
+                            let editValue = func.editValue;
+                            if (func.obfuscateValues && func.security && includeAntiLogging) {
+                                editValue = obfuscateValue(editValue, 'editValue');
+                            }
+                            script += `        gg.editAll(${editValue}, ${func.dataType})\n`;
+                            script += `        gg.toast("Value set to ${func.editValue}")\n`;
+                        } else if (func.editType === '3') {
+                            // Edit to custom value
+                            script += `        local editInput = gg.prompt({"Enter value to set:"}, nil, {"number"})\n`;
+                            script += `        if editInput == nil then\n`;
+                            script += `            gg.toast("Operation canceled")\n`;
+                            script += `            return\n`;
+                            script += `        end\n\n`;
+                            script += `        local editValue = tonumber(editInput[1])\n`;
+                            script += `        gg.editAll(editValue, ${func.dataType})\n`;
+                            script += `        gg.toast("Value set to " .. editValue)\n`;
+                        } else if (func.editType === '4') {
+                            // Edit and freeze
+                            let editValue = func.editValue;
+                            if (func.obfuscateValues && func.security && includeAntiLogging) {
+                                editValue = obfuscateValue(editValue, 'editValue');
+                            }
+                            script += `        gg.editAll(${editValue}, ${func.dataType})\n\n`;
+                            script += `        -- Apply freeze\n`;
+                            script += `        for i, result in ipairs(results) do\n`;
+                            script += `            result.freeze = true\n`;
+                            script += `            result.value = ${editValue}\n`;
+                            script += `            result.freezeType = gg.FREEZE_${func.freezeType}\n`;
+                            script += `        end\n`;
+                            script += `        gg.addListItems(results)\n`;
+                            
+                            // Store frozen items for potential future unfreeze
+                            script += `        -- Store frozen items for tracking\n`;
+                            script += `        FROZEN_VALUES["${safeFuncName}"] = results\n`;
+                            
+                            script += `        gg.toast("Value set to ${func.editValue} and frozen with ${func.freezeType} freeze")\n`;
+                        } else if (func.editType === '5') {
+                            // Custom edit with auto-freeze toggle
+                            let defaultEditValue = func.editValue || '999999';
+                            script += `        -- Get user input for value\n`;
+                            script += `        local editInput = gg.prompt({\n`;
+                            script += `            "Enter value to set:",\n`;
+                            script += `            "Enable freezing?"}, \n`;
+                            script += `            {${defaultEditValue}, true}, \n`;
+                            script += `            {"number", "checkbox"})\n\n`;
+                            script += `        if editInput == nil then\n`;
+                            script += `            gg.toast("Operation canceled")\n`;
+                            script += `            return\n`;
+                            script += `        end\n\n`;
+                            script += `        local editValue = tonumber(editInput[1])\n`;
+                            script += `        local freezeEnabled = editInput[2]\n\n`;
+                            script += `        -- Edit all values\n`;
+                            script += `        gg.editAll(editValue, ${func.dataType})\n\n`;
+                            script += `        -- Apply freeze if enabled\n`;
+                            script += `        if freezeEnabled then\n`;
+                            script += `            -- Get the results after edit for freezing\n`;
+                            script += `            local updatedResults = gg.getResults(9999)\n\n`;
+                            script += `            -- Apply freeze to all results\n`;
+                            script += `            for i, result in ipairs(updatedResults) do\n`;
+                            script += `                result.freeze = true\n`;
+                            script += `                result.value = editValue\n`;
+                            script += `                result.freezeType = gg.FREEZE_${func.freezeType}\n`;
+                            script += `            end\n\n`;
+                            script += `            gg.addListItems(updatedResults)\n`;
+                            
+                            // Store frozen items for potential future unfreeze
+                            script += `            -- Store frozen items for tracking\n`;
+                            script += `            FROZEN_VALUES["${safeFuncName}"] = updatedResults\n`;
+                            
+                            script += `            gg.toast("Value set to " .. editValue .. " and frozen with ${func.freezeType} freeze")\n`;
+                            script += `        else\n`;
+                            script += `            gg.toast("Value set to " .. editValue)\n`;
+                            script += `        end\n`;
+                        }
+                    } else {
+                        script += `        gg.toast("Found " .. #results .. " results")\n`;
+                    }
+                    
+                    script += `    else\n`;
+                    script += `        gg.toast("Failed to find ${func.class}")\n`;
+                    script += `    end\n\n`;
+                    script += `    gg.sleep(1500)\n`;
+                    script += `    gg.setVisible(false)\n`;
+                    script += `    mainMenu()\n`;
+                    script += `end\n\n`;
+                });
+                
+                // Generate main menu
+                script += `-- Main menu function\n`;
+                script += `function mainMenu()\n`;
+                if (includeAntiLogging) {
+                    script += generateFunctionAntiLogging(true);
+                }
+                script += `    gg.setVisible(false)\n`;
+                script += `    \n`;
+                script += `    -- Menu options\n`;
+                script += `    local menu = {\n`;
+                
+                scriptFunctions.forEach((func, index) => {
+                    const safeFuncName = func.name.toLowerCase().replace(/[^a-z0-9]/g, '_');
+                    
+                    // Create different icons based on function type
+                    let icon = "🔍"; // Default search icon
+                    
+                    if (func.editType !== '1') {
+                        icon = "✏️"; // Edit icon
+                    }
+                    
+                    if (func.editType === '4' || func.editType === '5') {
+                        icon = "❄️"; // Freeze icon
+                    }
+                    
+                    if (func.security && includeAntiLogging) {
+                        icon = "🛡️" + icon; // Add shield for secured functions
+                    }
+                    
+                    script += `        "${icon} ${func.name}",\n`;
+                });
+                
+                // Add unfreeze all option if we have any freeze functions
+                const hasFreezeFunction = scriptFunctions.some(func => func.editType === '4' || func.editType === '5');
+                
+                if (hasFreezeFunction) {
+                    script += `        "🔥 Unfreeze All Values",\n`;
+                }
+                
+                script += `        "❌ Exit"\n`;
+                script += `    }\n\n`;
+                script += `    -- Show menu\n`;
+                script += `    local choice = gg.choice(menu, nil, "${scriptName}\\nGame: " .. gg.getTargetInfo().label)\n\n`;
+                script += `    if choice == nil then\n`;
+                script += `        return\n`;
+                script += `    end\n\n`;
+                script += `    -- Handle choice\n`;
+                
+                scriptFunctions.forEach((func, index) => {
+                    const safeFuncName = func.name.toLowerCase().replace(/[^a-z0-9]/g, '_');
+                    script += `    if choice == ${index + 1} then ${safeFuncName}() end\n`;
+                });
+                
+                // Add unfreeze all handler
+                if (hasFreezeFunction) {
+                    script += `    if choice == ${scriptFunctions.length + 1} then unfreezeAll() end\n`;
+                    script += `    if choice == ${scriptFunctions.length + 2} then\n`;
+                } else {
+                    script += `    if choice == ${scriptFunctions.length + 1} then\n`;
+                }
+                
+                script += `        -- Check if any values need to be unfrozen on exit\n`;
+                script += `        local hasAutoUnfreeze = false\n`;
+                script += `        for k, v in pairs(FROZEN_VALUES) do\n`;
+                script += `            hasAutoUnfreeze = true\n`;
+                script += `            break\n`;
+                script += `        end\n\n`;
+                
+                script += `        if hasAutoUnfreeze then\n`;
+                script += `            local shouldUnfreeze = gg.alert("Unfreeze all values before exiting?", "Yes", "No")\n`;
+                script += `            if shouldUnfreeze == 1 then\n`;
+                script += `                unfreezeAll()\n`;
+                script += `            end\n`;
+                script += `        end\n\n`;
+                
+                script += `        gg.toast("Exiting...")\n`;
+                script += `        os.exit()\n`;
+                script += `    end\n`;
+                script += `end\n\n`;
+                
+                // Add main loop
+                script += `-- Start script\n`;
+                script += `gg.toast("${scriptName} loaded")\n`;
+                script += `gg.setVisible(false)\n\n`;
+                
+                // Add optimized anti-logging check in main loop if enabled
+                if (includeAntiLogging) {
+                    script += `-- Security check interval function\n`;
+                    script += `local lastCheck = os.time()\n`;
+                    script += `local function securityCheck()\n`;
+                    script += `    if os.time() - lastCheck > 30 then\n`;
+                    script += `        -- Quick security verification\n`;
+                    script += `        local a, b = pcall(function() _ENV[string.char(255)] = true end)\n`;
+                    script += `        local x = function() end\n`;
+                    script += `        local v = debug.getinfo(gg.toast).short_src\n`;
+                    script += `        if v ~= "foreign" and v ~= gg.getFile() and v ~= debug.getinfo(1).short_src then\n`;
+                    script += `            while true do os.exit() end\n`;
+                    script += `        end\n`;
+                    script += `        lastCheck = os.time()\n`;
+                    script += `    end\n`;
+                    script += `end\n\n`;
+                }
+                
+                script += `-- Main loop\n`;
+                script += `while true do\n`;
+                script += `    if gg.isVisible() then\n`;
+                script += `        gg.setVisible(false)\n`;
+                script += `        mainMenu()\n`;
+                script += `    end\n`;
+                
+                // Add security check call if enabled
+                if (includeAntiLogging) {
+                    script += `    securityCheck()\n`;
+                }
+                
+                script += `    gg.sleep(100)\n`;
+                script += `end\n`;
+                
+                // Set output
+                codeOutput.value = script;
+                
+                // Hide spinner
+                spinner.classList.remove('show');
+                
+                // Scroll to code
+                codeOutput.scrollIntoView({ behavior: 'smooth' });
+                
+                showNotification('Script generated successfully!', 'success');
+            }, 800); // Simulate processing time
+        }
+        
+        
+        // Copy script to clipboard
+        function copyScript() {
+            if (!codeOutput.value) {
+                showNotification('Generate a script first!', 'error');
+                return;
+            }
+            
+            codeOutput.select();
+            document.execCommand('copy');
+            showNotification('Script copied to clipboard!', 'success');
+        }
+        
+        // Download script
+        function downloadScript() {
+            if (!codeOutput.value) {
+                showNotification('Generate a script first!', 'error');
+                return;
+            }
+            
+            const scriptName = document.getElementById('script-name').value || 'PSH_MODS_Script';
+            const fileName = scriptName.replace(/[^a-z0-9]/gi, '_').toLowerCase() + '.lua';
+            
+            const blob = new Blob([codeOutput.value], { type: 'text/plain' });
+            const url = URL.createObjectURL(blob);
+            
+            const a = document.createElement('a');
+            a.style.display = 'none';
+            a.href = url;
+            a.download = fileName;
+            
+            document.body.appendChild(a);
+            a.click();
+            
+            window.URL.revokeObjectURL(url);
+            document.body.removeChild(a);
+            
+            showNotification(`Script downloaded as ${fileName}!`, 'success');
+        }
+		
+// Floating Header Behavior
+let lastScrollTop = 0;
+const header = document.querySelector('header');
+const headerHeight = header.offsetHeight;
+
+// Set initial content padding based on header height
+document.addEventListener('DOMContentLoaded', function() {
+    // Check if content-wrapper exists, if not, create it
+    if (!document.querySelector('.content-wrapper')) {
+        // Wrap all content except header in content-wrapper
+        const headerEl = document.querySelector('header');
+        const contentWrapper = document.createElement('div');
+        contentWrapper.className = 'content-wrapper';
+        
+        // Move all body children except header into the wrapper
+        const bodyChildren = Array.from(document.body.children);
+        bodyChildren.forEach(child => {
+            if (child !== headerEl && child.tagName !== 'SCRIPT') {
+                contentWrapper.appendChild(child);
+            }
+        });
+        
+        // Insert the wrapper after the header
+        headerEl.after(contentWrapper);
+    }
+    
+    // Adjust padding based on actual header height
+    const headerHeight = header.offsetHeight;
+    document.querySelector('.content-wrapper').style.paddingTop = (headerHeight + 20) + 'px';
+});
+
+function handleScroll() {
+    const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+    
+    // Add floating class when scrolled
+    if (scrollTop > 50) {
+        header.classList.add('floating');
+        // Update padding for the smaller header
+        document.querySelector('.content-wrapper').style.paddingTop = (header.offsetHeight + 20) + 'px';
+    } else {
+        header.classList.remove('floating');
+        // Reset to original padding
+        document.querySelector('.content-wrapper').style.paddingTop = (headerHeight + 20) + 'px';
+    }
+    
+    // Hide header when scrolling down, show when scrolling up
+    if (scrollTop > lastScrollTop && scrollTop > 150) {
+        header.classList.add('hidden');
+    } else {
+        header.classList.remove('hidden');
+    }
+    
+    lastScrollTop = scrollTop;
+}
+
+window.addEventListener('scroll', handleScroll);
+
+        // Show notification
+        function showNotification(message, type = 'success') {
+            // Set appropriate icon
+            let icon = '';
+            if (type === 'success') {
+                icon = '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 16 16"><path d="M13.78 4.22a.75.75 0 010 1.06l-7.25 7.25a.75.75 0 01-1.06 0L2.22 9.28a.75.75 0 011.06-1.06L6 10.94l6.72-6.72a.75.75 0 011.06 0z"/></svg>';
+            } else if (type === 'error') {
+                icon = '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 16 16"><path d="M4.646 4.646a.5.5 0 0 1 .708 0L8 7.293l2.646-2.647a.5.5 0 0 1 .708.708L8.707 8l2.647 2.646a.5.5 0 0 1-.708.708L8 8.707l-2.646 2.647a.5.5 0 0 1-.708-.708L7.293 8 4.646 5.354a.5.5 0 0 1 0-.708z"/></svg>';
+            } else if (type === 'info') {
+                icon = '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 16 16"><path d="M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16zm.93-9.412-1 4.705c-.07.34.029.533.304.533.194 0 .487-.07.686-.246l-.088.416c-.287.346-.92.598-1.465.598-.703 0-1.002-.422-.808-1.319l.738-3.468c.064-.293.006-.399-.287-.47l-.451-.081.082-.381 2.29-.287zM8 5.5a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/></svg>';
+            }
+            
+            notificationIcon.innerHTML = icon;
+            notificationContent.textContent = message;
+            notification.className = 'notification ' + type;
+            notification.classList.add('show');
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
